@@ -1,0 +1,24 @@
+# Python venv
+.venv/
+venv/
+env/
+
+# PyCharm / VSCode files
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# OS generated files
+Thumbs.db
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local test files
+*.pdf
+test/
+local_env/

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <title>פתיחת טיוטות Outlook</title>
+    <style>
+        body { direction: rtl; font-family: Arial; max-width: 500px; margin: 40px auto; }
+        label { font-weight: bold; }
+        input, textarea { width: 100%; margin-bottom: 12px; padding: 8px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<h2>פתיחת טיוטות ב-Outlook</h2>
+
+<label>נושא המייל:</label>
+<input id="subject" type="text">
+
+<label>נמענים (מופרדים בפסיק):</label>
+<input id="recipients" type="text" placeholder="example@gmail.com, test@gmail.com">
+
+<label>גוף המייל:</label>
+<textarea id="body" rows="5"></textarea>
+
+<label>קובץ מצורף (נתיב מלא במחשב):</label>
+<input id="attachment" type="text" placeholder="C:\\path\\to\\file.pdf">
+
+<button onclick="send()">פתח טיוטות</button>
+
+<p id="status"></p>
+
+<script>
+function send() {
+    const subject = document.getElementById("subject").value;
+    const recipients = document.getElementById("recipients").value
+        .split(",")
+        .map(r => r.trim())
+        .filter(r => r.length > 0);
+    const body = document.getElementById("body").value;
+    const attachment = document.getElementById("attachment").value;
+
+    document.getElementById("status").innerText = "שולח...";
+
+    fetch("http://localhost:9876/create", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            recipients: recipients,
+            subject: subject,
+            body: body,
+            attachmentPath: attachment 
+        })
+    })
+    .then(res => res.text())
+    .then(txt => {
+        document.getElementById("status").innerText = "הטיוטות נפתחו בהצלחה!";
+    })
+    .catch(err => {
+        document.getElementById("status").innerText = "שגיאה: לא ניתן להתחבר ל-helper";
+    });
+}
+</script>
+
+</body>
+</html>
